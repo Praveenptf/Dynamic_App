@@ -1,8 +1,6 @@
 import 'dart:convert';
-
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
-
 import 'todo_entry.dart';
 
 class TodoRepository {
@@ -28,7 +26,9 @@ class TodoRepository {
   }
 
   Future<List<TodoEntry>> fetchRemote({int limit = 8}) async {
-    final response = await http.get(Uri.parse('$api?_limit=$limit')).timeout(const Duration(seconds: 8));
+    final response = await http
+        .get(Uri.parse('$api?_limit=$limit'))
+        .timeout(const Duration(seconds: 8));
 
     if (response.statusCode != 200) {
       throw Exception('Remote fetch failed');
@@ -39,7 +39,9 @@ class TodoRepository {
   }
 
   Future<TodoEntry> syncItem(TodoEntry item) async {
-    final uri = item.remoteId == null ? Uri.parse(api) : Uri.parse('$api/${item.remoteId}');
+    final uri = item.remoteId == null
+        ? Uri.parse(api)
+        : Uri.parse('$api/${item.remoteId}');
     final body = jsonEncode({
       'title': item.title,
       'completed': item.done,
@@ -54,7 +56,9 @@ class TodoRepository {
       throw Exception('Sync failed');
     }
 
-    final data = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body) as Map<String, dynamic>;
+    final data = response.body.isEmpty
+        ? <String, dynamic>{}
+        : jsonDecode(response.body) as Map<String, dynamic>;
     return item.copyWith(
       synced: true,
       remoteId: data['id'] as int? ?? item.remoteId,

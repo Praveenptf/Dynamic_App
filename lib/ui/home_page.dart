@@ -32,15 +32,13 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
     return Scaffold(
       body: Stack(
         children: [
           const _Backdrop(),
           SafeArea(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
               children: [
                 const HeroBanner(),
                 const SizedBox(height: 16),
@@ -49,16 +47,6 @@ class _HomePageState extends State<HomePage> {
                 const PerformanceLabCard(),
                 const SizedBox(height: 16),
                 TodoCard(input: _input),
-                const SizedBox(height: 24),
-                Text(
-                  'Built with Provider, Hive, and a public API',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: scheme.onSurfaceVariant,
-                    fontSize: 12,
-                    letterSpacing: 0.4,
-                  ),
-                ),
               ],
             ),
           ),
@@ -79,26 +67,26 @@ class _Backdrop extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: [
-              scheme.primaryContainer.withValues(alpha: 0.45),
               scheme.surface,
-              scheme.secondaryContainer.withValues(alpha: 0.18),
+              scheme.surfaceContainerLow,
+              scheme.surface,
             ],
           ),
         ),
         child: Stack(
           children: [
             Positioned(
-              top: -60,
-              right: -40,
-              child: _Glow(color: scheme.primary.withValues(alpha: 0.2), size: 180),
+              top: -48,
+              right: -42,
+              child: _Glow(color: scheme.primary.withValues(alpha: 0.08), size: 170),
             ),
             Positioned(
-              bottom: 80,
-              left: -50,
-              child: _Glow(color: scheme.tertiary.withValues(alpha: 0.18), size: 220),
+              bottom: 70,
+              left: -46,
+              child: _Glow(color: scheme.tertiary.withValues(alpha: 0.06), size: 210),
             ),
           ],
         ),
@@ -124,8 +112,8 @@ class _Glow extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: color,
-            blurRadius: 80,
-            spreadRadius: 10,
+            blurRadius: 60,
+            spreadRadius: 6,
           ),
         ],
       ),

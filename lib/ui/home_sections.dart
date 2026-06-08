@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../data/todo_controller.dart';
 import '../data/todo_entry.dart';
 import '../theme/theme_controller.dart';
@@ -11,9 +10,15 @@ class HeroBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final dark = context.select<ThemeController, bool>((value) => value.mode == ThemeMode.dark);
-    final pending = context.select<TodoController, int>((value) => value.pendingCount);
-    final count = context.select<TodoController, int>((value) => value.items.length);
+    final dark = context.select<ThemeController, bool>(
+      (value) => value.mode == ThemeMode.dark,
+    );
+    final pending = context.select<TodoController, int>(
+      (value) => value.pendingCount,
+    );
+    final count = context.select<TodoController, int>(
+      (value) => value.items.length,
+    );
 
     return Container(
       padding: const EdgeInsets.all(22),
@@ -21,14 +26,14 @@ class HeroBanner extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [scheme.primary, scheme.tertiary],
+          colors: [scheme.primary, scheme.secondary],
         ),
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: scheme.primary.withValues(alpha: 0.18),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
+            color: scheme.primary.withValues(alpha: 0.14),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -37,22 +42,30 @@ class HeroBanner extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: Colors.white),
+              const Icon(Icons.dashboard_outlined, color: Colors.white),
               const SizedBox(width: 8),
               Text(
-                dark ? 'Dark mode active' : 'Light mode active',
-                style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w600),
+                dark ? 'Dark theme active' : 'Light theme active',
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 18),
           const Text(
-            'Dynamic theming, offline storage, and sync in one small app.',
-            style: TextStyle(fontSize: 27, fontWeight: FontWeight.w800, color: Colors.white, height: 1.1),
+            'Theming and offline sync overview',
+            style: TextStyle(
+              fontSize: 27,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              height: 1.1,
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
-            'Only the widgets that care about theme changes rebuild. Todos stay available locally and sync when the network is ready.',
+            'Theme settings update selectively, and the todo data stays available locally until the device can sync again.',
             style: TextStyle(color: Colors.white70, height: 1.45),
           ),
           const SizedBox(height: 18),
@@ -60,9 +73,12 @@ class HeroBanner extends StatelessWidget {
             spacing: 10,
             runSpacing: 10,
             children: [
-              _HeroChip(icon: Icons.bolt, label: '$pending pending'),
-              _HeroChip(icon: Icons.storage, label: '$count cached'),
-              _HeroChip(icon: Icons.sync, label: 'Auto sync'),
+              _HeroChip(
+                icon: Icons.pending_outlined,
+                label: '$pending pending',
+              ),
+              _HeroChip(icon: Icons.storage_outlined, label: '$count cached'),
+              _HeroChip(icon: Icons.sync_outlined, label: 'Auto sync'),
             ],
           ),
         ],
@@ -94,12 +110,16 @@ class ThemeControlsCard extends StatelessWidget {
               children: [
                 _SectionHeader(
                   icon: Icons.palette_outlined,
-                  title: 'Theme controls',
-                  subtitle: 'Switch mode, accent, and font without rebuilding the whole app.',
+                  title: 'Theme settings',
+                  subtitle:
+                      'Change mode, accent, and font with selective rebuilds.',
                 ),
                 const SizedBox(height: 14),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(18),
@@ -108,12 +128,17 @@ class ThemeControlsCard extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     value: data.dark,
                     title: const Text('Dark mode'),
-                    subtitle: const Text('Uses the same theme state across the app'),
+                    subtitle: const Text(
+                      'Applies across the app through Provider',
+                    ),
                     onChanged: controller.toggleMode,
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Accent', style: TextStyle(fontWeight: FontWeight.w700)),
+                const Text(
+                  'Accent',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -140,15 +165,30 @@ class ThemeControlsCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                const Text('Font style', style: TextStyle(fontWeight: FontWeight.w700)),
+                const Text(
+                  'Font style',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _FontChip(label: 'Roboto', selected: data.font == 'Roboto', onTap: () => controller.setFont('Roboto')),
-                    _FontChip(label: 'Georgia', selected: data.font == 'Georgia', onTap: () => controller.setFont('Georgia')),
-                    _FontChip(label: 'Courier New', selected: data.font == 'Courier New', onTap: () => controller.setFont('Courier New')),
+                    _FontChip(
+                      label: 'Roboto',
+                      selected: data.font == 'Roboto',
+                      onTap: () => controller.setFont('Roboto'),
+                    ),
+                    _FontChip(
+                      label: 'Georgia',
+                      selected: data.font == 'Georgia',
+                      onTap: () => controller.setFont('Georgia'),
+                    ),
+                    _FontChip(
+                      label: 'Courier New',
+                      selected: data.font == 'Courier New',
+                      onTap: () => controller.setFont('Courier New'),
+                    ),
                   ],
                 ),
               ],
@@ -170,24 +210,17 @@ class PerformanceLabCard extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            _SectionHeader(
+          children: [
+            const _PlainHeader(
               icon: Icons.speed_outlined,
-              title: 'Performance test',
-              subtitle: 'One tile listens to theme state. The other stays independent.',
+              title: 'Widget rebuild check',
+              subtitle:
+                  'Change the theme and watch the counters below. The first tile listens to theme state. The second tile stays independent.',
             ),
-            SizedBox(height: 14),
-            _BuildMeterCard(
-              label: 'Theme-aware tile',
-              body: 'This tile rebuilds when the theme changes.',
-              watchTheme: true,
-            ),
-            SizedBox(height: 10),
-            _BuildMeterCard(
-              label: 'Static tile',
-              body: 'This tile does not read theme state.',
-              watchTheme: false,
-            ),
+            const SizedBox(height: 14),
+            const _ThemeAwareMeter(),
+            const SizedBox(height: 10),
+            const _IndependentMeter(),
           ],
         ),
       ),
@@ -202,12 +235,17 @@ class TodoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Selector<TodoController, ({bool loading, int pending, String status, String lastSync, int count})>(
+    return Selector<
+      TodoController,
+      ({bool loading, int pending, String status, String lastSync, int count})
+    >(
       selector: (_, controller) => (
         loading: controller.loading,
         pending: controller.pendingCount,
         status: controller.status,
-        lastSync: controller.lastSync == null ? 'Not synced yet' : _format(controller.lastSync!),
+        lastSync: controller.lastSync == null
+            ? 'Not synced yet'
+            : _format(controller.lastSync!),
         count: controller.items.length,
       ),
       builder: (context, summary, _) {
@@ -222,16 +260,26 @@ class TodoCard extends StatelessWidget {
                 _SectionHeader(
                   icon: Icons.cloud_sync_outlined,
                   title: 'Offline data',
-                  subtitle: 'Stored locally first, then synced when the request succeeds.',
+                  subtitle:
+                      'Stored locally in Hive and synced when the request succeeds.',
                 ),
                 const SizedBox(height: 14),
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
                   children: [
-                    _StatusChip(icon: Icons.info_outline, label: summary.status),
-                    _StatusChip(icon: Icons.sync_problem_outlined, label: '${summary.pending} pending'),
-                    _StatusChip(icon: Icons.schedule_outlined, label: summary.lastSync),
+                    _StatusChip(
+                      icon: Icons.info_outline,
+                      label: summary.status,
+                    ),
+                    _StatusChip(
+                      icon: Icons.sync_problem_outlined,
+                      label: '${summary.pending} pending',
+                    ),
+                    _StatusChip(
+                      icon: Icons.schedule_outlined,
+                      label: summary.lastSync,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 14),
@@ -242,7 +290,7 @@ class TodoCard extends StatelessWidget {
                         controller: input,
                         textInputAction: TextInputAction.done,
                         decoration: const InputDecoration(
-                          hintText: 'Add a todo',
+                          hintText: 'Add a task',
                         ),
                         onSubmitted: (value) => _add(controller, input, value),
                       ),
@@ -255,7 +303,10 @@ class TodoCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text('${summary.count} item(s) cached', style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  '${summary.count} item(s) cached',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const SizedBox(height: 10),
                 Selector<TodoController, List<TodoEntry>>(
                   selector: (_, controller) => controller.items,
@@ -265,7 +316,11 @@ class TodoCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         child: Text(
                           'No local data yet. Add an item to test offline storage.',
-                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          style: TextStyle(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       );
                     }
@@ -277,16 +332,26 @@ class TodoCard extends StatelessWidget {
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.surfaceContainerHighest,
                                 borderRadius: BorderRadius.circular(18),
-                                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                                border: Border.all(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.outlineVariant,
+                                ),
                               ),
                               child: CheckboxListTile(
                                 value: item.done,
-                                onChanged: (value) => controller.toggleDone(item, value ?? false),
+                                onChanged: (value) =>
+                                    controller.toggleDone(item, value ?? false),
                                 title: Text(item.title),
-                                subtitle: Text(item.synced ? 'Synced' : 'Stored locally'),
-                                controlAffinity: ListTileControlAffinity.leading,
+                                subtitle: Text(
+                                  item.synced ? 'Synced' : 'Stored locally',
+                                ),
+                                controlAffinity:
+                                    ListTileControlAffinity.leading,
                               ),
                             ),
                           ),
@@ -310,7 +375,11 @@ class TodoCard extends StatelessWidget {
     );
   }
 
-  Future<void> _add(TodoController controller, TextEditingController input, String value) async {
+  Future<void> _add(
+    TodoController controller,
+    TextEditingController input,
+    String value,
+  ) async {
     final text = value.trim();
     if (text.isEmpty) return;
     input.clear();
@@ -356,9 +425,18 @@ class _SectionHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(subtitle, style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
+              Text(
+                subtitle,
+                style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35),
+              ),
             ],
           ),
         ),
@@ -375,10 +453,7 @@ class _HeroChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Chip(
-      avatar: Icon(icon, size: 16),
-      label: Text(label),
-    );
+    return Chip(avatar: Icon(icon, size: 16), label: Text(label));
   }
 }
 
@@ -390,10 +465,7 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Chip(
-      avatar: Icon(icon, size: 16),
-      label: Text(label),
-    );
+    return Chip(avatar: Icon(icon, size: 16), label: Text(label));
   }
 }
 
@@ -442,36 +514,95 @@ class _FontChip extends StatelessWidget {
   }
 }
 
-class _BuildMeterCard extends StatefulWidget {
-  const _BuildMeterCard({
-    required this.label,
-    required this.body,
-    required this.watchTheme,
+class _PlainHeader extends StatelessWidget {
+  const _PlainHeader({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
   });
 
-  final String label;
-  final String body;
-  final bool watchTheme;
+  final IconData icon;
+  final String title;
+  final String subtitle;
 
   @override
-  State<_BuildMeterCard> createState() => _BuildMeterCardState();
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE8EDF5),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Icon(icon, color: const Color(0xFF334155)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                style: const TextStyle(color: Color(0xFF64748B), height: 1.35),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
-class _BuildMeterCardState extends State<_BuildMeterCard> {
+class _ThemeAwareMeter extends StatefulWidget {
+  const _ThemeAwareMeter();
+
+  @override
+  State<_ThemeAwareMeter> createState() => _ThemeAwareMeterState();
+}
+
+class _ThemeAwareMeterState extends State<_ThemeAwareMeter> {
   int _builds = 0;
 
   @override
   Widget build(BuildContext context) {
+    final state = context
+        .select<
+          ThemeController,
+          ({bool dark, Color seed, String font, int signature})
+        >(
+          (controller) => (
+            dark: controller.mode == ThemeMode.dark,
+            seed: controller.seed,
+            font: controller.font,
+            signature: controller.signature,
+          ),
+        );
+    final scheme = Theme.of(context).colorScheme;
+    final accentHex = state.seed
+        .toARGB32()
+        .toRadixString(16)
+        .padLeft(8, '0')
+        .substring(2, 8);
+    final signatureHex = state.signature.toUnsigned(32).toRadixString(16);
     _builds += 1;
-    final background = widget.watchTheme
-        ? Theme.of(context).colorScheme.surfaceContainerHighest
-        : const Color(0xFFEFEFEF);
-    final tile = Container(
+
+    return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: background,
+        color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,24 +610,110 @@ class _BuildMeterCardState extends State<_BuildMeterCard> {
           Row(
             children: [
               Expanded(
-                child: Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700)),
+                child: Text(
+                  'Theme-aware tile',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface,
+                  ),
+                ),
               ),
-              Text('Builds: $_builds'),
+              Text(
+                'Builds: $_builds',
+                style: TextStyle(color: scheme.onSurfaceVariant),
+              ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(widget.body),
+          const SizedBox(height: 8),
+          Text(
+            'Listens to the theme signature and rebuilds when dark mode, accent, or font changes.',
+            style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _BuildTag(label: state.dark ? 'dark' : 'light'),
+              _BuildTag(label: 'accent $accentHex'),
+              _BuildTag(label: state.font),
+              _BuildTag(label: 'sig $signatureHex'),
+            ],
+          ),
         ],
       ),
     );
+  }
+}
 
-    if (!widget.watchTheme) {
-      return tile;
-    }
+class _IndependentMeter extends StatefulWidget {
+  const _IndependentMeter();
 
-    return Selector<ThemeController, int>(
-      selector: (_, controller) => controller.signature,
-      builder: (_, __, ___) => tile,
+  @override
+  State<_IndependentMeter> createState() => _IndependentMeterState();
+}
+
+class _IndependentMeterState extends State<_IndependentMeter> {
+  int _builds = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    _builds += 1;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Independent tile',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF0F172A),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Does not subscribe to theme state, so it should keep the same build count during theme changes.',
+            style: const TextStyle(color: Color(0xFF475569), height: 1.35),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _BuildTag(label: 'Builds: $_builds'),
+              const _BuildTag(label: 'No theme dependency'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BuildTag extends StatelessWidget {
+  const _BuildTag({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Chip(
+      backgroundColor: const Color(0xFFE2E8F0),
+      label: Text(label, style: const TextStyle(color: Color(0xFF0F172A))),
     );
   }
 }

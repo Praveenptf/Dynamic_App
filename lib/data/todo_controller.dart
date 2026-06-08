@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
-
 import 'todo_entry.dart';
 import 'todo_repository.dart';
 
@@ -49,12 +47,17 @@ class TodoController extends ChangeNotifier {
       }
       _items
         ..clear()
-        ..addAll(merged.values.toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
+        ..addAll(
+          merged.values.toList()
+            ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+        );
       await repository.saveAll(_items);
       _status = 'Loaded remote data';
       _lastSync = DateTime.now();
     } catch (_) {
-      _status = _items.isEmpty ? 'Offline, using empty cache' : 'Offline, using local cache';
+      _status = _items.isEmpty
+          ? 'Offline, using empty cache'
+          : 'Offline, using local cache';
     }
     _loading = false;
     notifyListeners();

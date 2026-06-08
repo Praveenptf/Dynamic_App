@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
-
 import 'data/todo_controller.dart';
 import 'data/todo_repository.dart';
 import 'theme/theme_controller.dart';
@@ -17,7 +16,9 @@ class ThemeAppRoot extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeController()),
-        ChangeNotifierProvider(create: (_) => TodoController(TodoRepository(box))),
+        ChangeNotifierProvider(
+          create: (_) => TodoController(TodoRepository(box)),
+        ),
       ],
       child: const ThemeApp(),
     );
@@ -33,7 +34,7 @@ class ThemeApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Theme and Sync Demo',
+      title: 'Theming and Sync',
       themeMode: theme.mode,
       theme: theme.lightTheme,
       darkTheme: theme.darkTheme,
